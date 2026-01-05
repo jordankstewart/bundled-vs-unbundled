@@ -1,3 +1,14 @@
+:root {
+    --bg-primary: #000000;
+    --bg-secondary: #0a0a0a;
+    --text-primary: #ffffff;
+    --text-secondary: #888888;
+    --border-color: #1a1a1a;
+    --accent-color: #3bb3fa;
+    --company-bg: #0f0f0f;
+    --company-border: #222222;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -5,42 +16,46 @@
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'Roboto', sans-serif;
+    background: var(--bg-primary);
     min-height: 100vh;
-    padding: 20px;
-    color: #333;
+    padding: max(3rem, 5vh) 1.5rem;
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 .container {
     max-width: 1200px;
     margin: 0 auto;
-    background: white;
-    border-radius: 20px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-    padding: 40px;
+    padding: 0;
 }
 
 header {
     text-align: center;
-    margin-bottom: 40px;
+    margin-bottom: 4rem;
 }
 
 h1 {
-    font-size: 2.5rem;
-    color: #2d3748;
-    margin-bottom: 10px;
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
 }
 
 .subtitle {
-    color: #718096;
-    font-size: 1.1rem;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    font-weight: 400;
+    max-width: 600px;
+    margin: 0 auto;
 }
 
 .matrix-container {
     display: flex;
-    gap: 20px;
-    margin-bottom: 40px;
+    gap: 2rem;
+    margin-bottom: 4rem;
 }
 
 .y-axis-label {
@@ -54,16 +69,19 @@ h1 {
 }
 
 .y-axis-label .axis-label {
-    font-weight: 600;
-    color: #4a5568;
-    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
     margin: 10px 0;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
 }
 
 .y-axis-label .axis-end {
-    font-weight: 700;
-    color: #2d3748;
-    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    letter-spacing: -0.01em;
 }
 
 .matrix-wrapper {
@@ -75,67 +93,69 @@ h1 {
 .x-axis-top {
     display: flex;
     justify-content: space-between;
-    padding: 0 20px;
-    margin-bottom: 10px;
+    padding: 0 1.25rem;
+    margin-bottom: 0.75rem;
 }
 
 .x-axis-top .axis-end {
-    font-weight: 700;
-    color: #2d3748;
-    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    letter-spacing: -0.01em;
 }
 
 .matrix {
     position: relative;
     width: 100%;
     height: 600px;
-    background: #f7fafc;
-    border: 2px solid #cbd5e0;
-    border-radius: 10px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
     overflow: hidden;
 }
 
 .quadrant-label {
     position: absolute;
-    font-size: 0.75rem;
-    color: #a0aec0;
-    font-weight: 600;
-    padding: 10px;
+    font-size: 0.65rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+    padding: 1rem;
     pointer-events: none;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.1em;
+    opacity: 0.4;
 }
 
 .quadrant-label.top-left {
-    top: 10px;
-    left: 10px;
+    top: 0;
+    left: 0;
 }
 
 .quadrant-label.top-right {
-    top: 10px;
-    right: 10px;
+    top: 0;
+    right: 0;
 }
 
 .quadrant-label.bottom-left {
-    bottom: 10px;
-    left: 10px;
+    bottom: 0;
+    left: 0;
 }
 
 .quadrant-label.bottom-right {
-    bottom: 10px;
-    right: 10px;
+    bottom: 0;
+    right: 0;
 }
 
 .axis-line {
     position: absolute;
-    background: #cbd5e0;
+    background: var(--border-color);
 }
 
 .axis-line.vertical {
     left: 50%;
     top: 0;
     bottom: 0;
-    width: 2px;
+    width: 1px;
     transform: translateX(-50%);
 }
 
@@ -143,91 +163,107 @@ h1 {
     top: 50%;
     left: 0;
     right: 0;
-    height: 2px;
+    height: 1px;
     transform: translateY(-50%);
 }
 
 .company {
     position: absolute;
-    padding: 8px 16px;
-    background: white;
-    border: 2px solid #667eea;
-    border-radius: 20px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: #2d3748;
+    padding: 0.5rem 0.875rem;
+    background: var(--company-bg);
+    border: 1px solid var(--company-border);
+    border-radius: 4px;
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: var(--text-primary);
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     transform: translate(-50%, -50%);
     white-space: nowrap;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    letter-spacing: -0.01em;
 }
 
 .company:hover {
-    background: #667eea;
-    color: white;
-    transform: translate(-50%, -50%) scale(1.1);
-    box-shadow: 0 4px 16px rgba(102, 126, 234, 0.4);
+    background: var(--bg-primary);
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+    transform: translate(-50%, -50%) translateY(-2px);
     z-index: 10;
 }
 
 .x-axis-label {
     text-align: center;
-    margin-top: 10px;
-    font-weight: 600;
-    color: #4a5568;
-    font-size: 0.9rem;
+    margin-top: 0.75rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
 }
 
 footer {
-    border-top: 2px solid #e2e8f0;
-    padding-top: 30px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 3rem;
+    margin-top: 2rem;
 }
 
 .legend h3 {
-    color: #2d3748;
-    margin-bottom: 15px;
-    font-size: 1.3rem;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+    font-size: 1.125rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
 }
 
 .legend-items {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 1rem;
 }
 
 .legend-item {
-    padding: 15px;
-    background: #f7fafc;
-    border-left: 4px solid #667eea;
-    border-radius: 5px;
-    color: #4a5568;
+    padding: 1.25rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    color: var(--text-secondary);
     line-height: 1.6;
+    font-size: 0.875rem;
 }
 
 .legend-item strong {
-    color: #2d3748;
+    color: var(--text-primary);
+    font-weight: 500;
 }
 
 @media (max-width: 768px) {
-    .container {
-        padding: 20px;
+    body {
+        padding: 2rem 1rem;
     }
 
-    h1 {
-        font-size: 1.8rem;
+    header {
+        margin-bottom: 3rem;
+    }
+
+    .matrix-container {
+        gap: 1rem;
     }
 
     .matrix {
-        height: 400px;
+        height: 450px;
     }
 
     .company {
         font-size: 0.75rem;
-        padding: 6px 12px;
+        padding: 0.4rem 0.75rem;
     }
 
     .quadrant-label {
-        font-size: 0.65rem;
+        font-size: 0.6rem;
+        padding: 0.75rem;
+    }
+
+    .y-axis-label {
+        padding: 40px 0;
     }
 }
