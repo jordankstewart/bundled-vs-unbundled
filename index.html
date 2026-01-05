@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Model Matrix: Bundled vs Unbundled</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Business Model Matrix</h1>
+            <p class="subtitle">Mapping companies across bundled/unbundled and vertical/horizontal dimensions</p>
+        </header>
+
+        <div class="matrix-container">
+            <!-- Y-axis label -->
+            <div class="y-axis-label">
+                <span class="axis-end">Vertical</span>
+                <span class="axis-label">Integration</span>
+                <span class="axis-end">Horizontal</span>
+            </div>
+
+            <!-- Main matrix -->
+            <div class="matrix-wrapper">
+                <!-- X-axis labels (top) -->
+                <div class="x-axis-top">
+                    <span class="axis-end">Bundled</span>
+                    <span class="axis-end">Unbundled</span>
+                </div>
+
+                <!-- The actual 2x2 grid -->
+                <div class="matrix" id="matrix">
+                    <!-- Quadrant labels -->
+                    <div class="quadrant-label top-left">Bundled + Vertical</div>
+                    <div class="quadrant-label top-right">Unbundled + Vertical</div>
+                    <div class="quadrant-label bottom-left">Bundled + Horizontal</div>
+                    <div class="quadrant-label bottom-right">Unbundled + Horizontal</div>
+
+                    <!-- Axis lines -->
+                    <div class="axis-line vertical"></div>
+                    <div class="axis-line horizontal"></div>
+
+                    <!-- Companies will be inserted here by JavaScript -->
+                </div>
+
+                <!-- X-axis label (bottom) -->
+                <div class="x-axis-label">
+                    <span class="axis-label">Bundling</span>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="legend">
+                <h3>Understanding the Matrix</h3>
+                <div class="legend-items">
+                    <div class="legend-item">
+                        <strong>Bundled vs Unbundled:</strong> Whether the company offers integrated products/services or specialized single-purpose solutions
+                    </div>
+                    <div class="legend-item">
+                        <strong>Vertical vs Horizontal:</strong> Whether the company controls the entire stack/value chain or focuses on one layer across many use cases
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
